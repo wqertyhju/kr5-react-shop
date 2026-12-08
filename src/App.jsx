@@ -1,6 +1,11 @@
-﻿import Header from './components/Header.jsx';
-import ProductList from './components/ProductList.jsx';
-import { products } from './data/products.js';
+﻿import { Routes, Route } from 'react-router-dom';
+import Header from './components/Header.jsx';
+import HomePage from './pages/HomePage.jsx';
+import CatalogPage from './pages/CatalogPage.jsx';
+import ProductPage from './pages/ProductPage.jsx';
+import OrderPage from './pages/OrderPage.jsx';
+import CartPage from './pages/CartPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
 import './App.css';
 
 function App() {
@@ -8,8 +13,14 @@ function App() {
     <>
       <Header />
       <main className="container">
-        <h2>Каталог товаров</h2>
-        <ProductList products={products} />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/catalog" element={<CatalogPage />} />
+          <Route path="/catalog/:productId" element={<ProductPage />} />
+          <Route path="/order" element={<OrderPage />} />
+          <Route path="/cart" element={<CartPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
       </main>
     </>
   );

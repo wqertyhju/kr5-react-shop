@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
+import { Alert, Box, Button, Typography } from '@mui/material';
 import CatalogControls from '../components/CatalogControls.jsx';
 import ProductList from '../components/ProductList.jsx';
 import { getProducts } from '../api/productsApi.js';
@@ -11,7 +12,7 @@ function loadAddedCount() {
     const raw = localStorage.getItem(ADDED_COUNT_KEY);
     const parsed = raw === null ? 0 : Number(raw);
     return Number.isFinite(parsed) ? parsed : 0;
-  } catch (error) {
+  } catch {
     return 0;
   }
 }
@@ -34,28 +35,18 @@ function CatalogPage() {
     async function loadProducts() {
       setIsLoading(true);
       setError('');
-
       try {
         const data = await getProducts(controller.signal);
-        if (isMounted) {
-          setProducts(data);
-        }
+        if (isMounted) setProducts(data);
       } catch (err) {
-        if (err.name === 'AbortError') {
-          return;
-        }
-        if (isMounted) {
-          setError(err.message || 'Не удалось загрузить товары');
-        }
+        if (err.name === 'AbortError') return;
+        if (isMounted) setError(err.message || 'Не удалось загрузить товары');
       } finally {
-        if (isMounted) {
-          setIsLoading(false);
-        }
+        if (isMounted) setIsLoading(false);
       }
     }
 
     loadProducts();
-
     return () => {
       isMounted = false;
       controller.abort();
@@ -75,37 +66,34 @@ function CatalogPage() {
   }
 
   const categories = getCategories(products);
-  const visibleProducts = getPreparedProducts(
-    products,
-    searchQuery,
-    selectedCategory,
-    sortType
-  );
+  const visibleProducts = getPreparedProducts(products, searchQuery, selectedCategory, sortType);
 
   return (
-    <section className="catalog-page">
-      <h2>Каталог товаров</h2>
+    <Box component="section" sx={{ mt: 4 }}>
+      <Typography variant="h2" component="h2" sx={{ mb: 2 }}>
+        Каталог товаров
+      </Typography>
 
-      {isLoading && (
-        <p className="catalog-page__status" role="status">
-          Загрузка товаров...
-        </p>
-      )}
+      {isLoading && <Alert severity="info">Загрузка товаров...</Alert>}
 
       {!isLoading && error && (
-        <div className="catalog-page__error" role="alert">
-          <p>Ошибка: {error}</p>
-          <button type="button" className="button-link" onClick={handleRetry}>
-            Попробовать снова
-          </button>
-        </div>
+        <Alert
+          severity="error"
+          action={
+            <Button color="inherit" size="small" onClick={handleRetry}>
+              Попробовать снова
+            </Button>
+          }
+        >
+          Ошибка: {error}
+        </Alert>
       )}
 
       {!isLoading && !error && (
         <>
-          <p className="catalog-page__count">
+          <Typography variant="body2" sx={{ mb: 2, color: 'text.secondary' }}>
             Найдено товаров: {visibleProducts.length} | Добавлено: {addedCount}
-          </p>
+          </Typography>
 
           <CatalogControls
             searchQuery={searchQuery}
@@ -118,15 +106,13 @@ function CatalogPage() {
           />
 
           {visibleProducts.length === 0 ? (
-            <p className="catalog-page__empty">
-              Товары не найдены. Измените поиск или фильтр.
-            </p>
+            <Alert severity="warning">Товары не найдены. Измените поиск или фильтр.</Alert>
           ) : (
             <ProductList products={visibleProducts} onAdd={handleAddProduct} />
           )}
         </>
       )}
-    </section>
+    </Box>
   );
 }
 

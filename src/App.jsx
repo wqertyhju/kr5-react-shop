@@ -1,4 +1,5 @@
 ﻿import { Routes, Route } from 'react-router-dom';
+import { Container } from '@mui/material';
 import Header from './components/Header.jsx';
 import HomePage from './pages/HomePage.jsx';
 import CatalogPage from './pages/CatalogPage.jsx';
@@ -12,7 +13,7 @@ function App() {
   return (
     <>
       <Header />
-      <main className="container">
+      <Container maxWidth="lg" sx={{ py: 4 }}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/catalog" element={<CatalogPage />} />
@@ -21,7 +22,7 @@ function App() {
           <Route path="/cart" element={<CartPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
-      </main>
+      </Container>
     </>
   );
 }

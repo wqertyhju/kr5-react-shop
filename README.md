@@ -207,3 +207,35 @@ src/
 4. Открыть `/catalog/999` — «Товар не найден».
 5. Временно переименовать `public/products.json` → обновить `/catalog` → «Ошибка: Ошибка HTTP: 404», кнопка «Попробовать снова». Вернуть файл.
 6. DevTools → Console — ошибок нет.
+
+## Практическая работа №24: Material UI
+
+Тема: «React forms + Material UI: улучшение интерфейса, доступные формы, сообщения об ошибках и единый визуальный стиль приложения».
+
+Выполнено:
+
+- установлен `@mui/material`;
+- установлены `@emotion/react`, `@emotion/styled`;
+- установлены иконки `@mui/icons-material`;
+- создана тема `src/theme/muiTheme.js` (`createTheme`, палитра, типографика, скругления, `MuiButton` overrides);
+- приложение обёрнуто в `ThemeProvider` в `src/main.jsx`;
+- подключён `CssBaseline`;
+- `App.jsx` использует MUI `Container`;
+- `Header` обновлён: `AppBar`, `Toolbar`, `Button`, `Badge`, `ShoppingCartIcon`;
+- `ProductCard` обновлён: `Card`, `CardContent`, `CardActions`, `Typography`, `Chip`, `Button`;
+- `ProductList` — адаптивная сетка через MUI `Box` (`display: grid`);
+- `CatalogControls` обновлён: `TextField`, `FormControl`, `InputLabel`, `Select`, `MenuItem`;
+- `FormField` переведён на `TextField` с `error` и `helperText`;
+- `OrderPage`: `Paper`, `Stack`, `Button`, `Alert` для сообщения формы;
+- `CatalogPage`: `Alert` для loading/error/empty, `Button` для повторной загрузки;
+- `ProductPage`: `CircularProgress` при загрузке, `Alert` при ошибке, `Card` + `Chip` для товара;
+- `HomePage`, `NotFoundPage`, `CartPage` — `Paper`/`Typography`/`Button`/`Alert`;
+- React Router и API-слой (`productsApi.js`, `products.json`) сохранены.
+
+### Использованные компоненты Material UI
+
+`AppBar`, `Toolbar`, `Box`, `Stack`, `Paper`, `Container`, `Card`, `CardContent`, `CardActions`, `CardMedia`, `Typography`, `Button`, `Chip`, `TextField`, `FormControl`, `InputLabel`, `Select`, `MenuItem`, `Alert`, `CircularProgress`, `Badge`.
+
+### Примечание
+
+Material UI используется как слой интерфейсных компонентов. Логика (React Router, controlled-форма, API-слой, `localStorage`) остаётся в React-компонентах и утилитах.

@@ -1,14 +1,19 @@
-﻿import { Link } from 'react-router-dom';
+﻿import { Alert, Button, Paper, Stack, Typography } from '@mui/material';
+import { Link } from 'react-router-dom';
 
 function CartPage() {
   return (
-    <section className="cart-page">
-      <h2>Корзина</h2>
-      <p>Корзина пока пуста. Добавьте товары из каталога.</p>
-      <Link className="button-link" to="/catalog">
-        Перейти в каталог
-      </Link>
-    </section>
+    <Paper elevation={2} sx={{ p: 4 }}>
+      <Stack spacing={2}>
+        <Typography variant="h4" component="h2">
+          Корзина
+        </Typography>
+        <Alert severity="info">Корзина пока пуста. Добавьте товары из каталога.</Alert>
+        <Button component={Link} to="/catalog" variant="contained" sx={{ alignSelf: 'flex-start' }}>
+          Перейти в каталог
+        </Button>
+      </Stack>
+    </Paper>
   );
 }
 

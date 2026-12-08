@@ -101,3 +101,55 @@ src/
 4. Заполнить корректно → «Заявка подготовлена к отправке (имитация).».
 5. Ввести частично, не отправлять → обновить страницу → данные восстановились из `localStorage`.
 6. DevTools → Application → Local Storage — ключи `kr5-order-draft`, `kr5-added-count`.
+
+## Практическое занятие №22: React Router и SPA-страницы
+
+На этом занятии добавлена маршрутизация: приложение разделено на страницы, навигация работает без перезагрузки, реализована страница товара по динамическому параметру и страница 404.
+
+### Что добавлено
+
+- установлен `react-router-dom`;
+- `BrowserRouter` оборачивает `<App />` в `src/main.jsx`;
+- маршруты в `src/App.jsx`:
+  - `/` → `HomePage`;
+  - `/catalog` → `CatalogPage`;
+  - `/catalog/:productId` → `ProductPage`;
+  - `/order` → `OrderPage`;
+  - `/cart` → `CartPage`;
+  - `*` → `NotFoundPage`;
+- созданы страницы:
+  - `src/pages/HomePage.jsx` — приветствие + ссылки на каталог и заявку;
+  - `src/pages/ProductPage.jsx` — получение `productId` через `useParams`, приведение к числу, поиск товара по `id`, обработка «Товар не найден»;
+  - `src/pages/CartPage.jsx` — заготовка корзины;
+  - `src/pages/NotFoundPage.jsx` — 404 + ссылка на главную;
+- `Header.jsx` — навигация через `NavLink` с активным классом `site-nav__link--active` (`end` для главной);
+- `ProductCard.jsx` — название товара стало ссылкой `Link to={/catalog/${product.id}}`;
+- стили для `.site-nav`, `.site-nav__link--active`, `.button-link`, `.not-found`, `.product-page` добавлены в `App.css`.
+
+### Маршруты
+
+| URL | Компонент | Назначение |
+|---|---|---|
+| `/` | `HomePage` | главная |
+| `/catalog` | `CatalogPage` | каталог с поиском/фильтром/сортировкой |
+| `/catalog/:productId` | `ProductPage` | страница товара по id |
+| `/order` | `OrderPage` | форма заявки |
+| `/cart` | `CartPage` | корзина (заготовка) |
+| `*` | `NotFoundPage` | 404 |
+
+### Ключевые моменты
+
+- `Link` / `NavLink` вместо `<a href>` — навигация без перезагрузки страницы;
+- `NavLink` даёт `isActive` для активного класса меню;
+- `useParams` возвращает строки — `productId` приводится к числу через `Number(productId)`;
+- `path="*"` ловит все несуществующие маршруты;
+- маршрут `/catalog/:productId` готов к будущему API (`GET /api/products/:id`).
+
+### Как проверить ПЗ №22
+
+1. Открыть `http://localhost:5173/`.
+2. Кликнуть «Перейти в каталог» → `/catalog` без перезагрузки.
+3. Кликнуть по названию товара → `/catalog/1` (страница товара).
+4. Открыть `/catalog/999` вручную → «Товар не найден».
+5. Открыть `/unknown` → страница 404.
+6. Проверить активный класс в шапке при переходах.

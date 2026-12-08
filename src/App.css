@@ -160,3 +160,75 @@
   border-left: 4px solid #168a2f;
   background-color: #eefaf0;
 }
+
+/* ===================================
+   Маршрутизация и страницы (ПЗ №22)
+   =================================== */
+.site-nav {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.site-nav__link {
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: #0057b8;
+  text-decoration: none;
+}
+
+.site-nav__link:hover {
+  background-color: #eef5ff;
+}
+
+.site-nav__link--active {
+  background-color: #0057b8;
+  color: #ffffff;
+}
+
+.home-page__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.button-link {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background-color: #0057b8;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.button-link:hover {
+  background-color: #003f86;
+}
+
+.button-link--secondary {
+  background-color: #666666;
+}
+
+.not-found,
+.cart-page,
+.product-page {
+  padding: 24px 0;
+}
+
+.product-page__price {
+  font-weight: bold;
+}
+
+.product-page__availability {
+  color: #168a2f;
+}
+
+.product-card__title a {
+  color: #0057b8;
+  text-decoration: none;
+}
+
+.product-card__title a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,82 @@
+﻿[
+  {
+    "id": 1,
+    "title": "Кофемашина Barista Home",
+    "category": "kitchen",
+    "price": 19990,
+    "rating": 4.7,
+    "isAvailable": true,
+    "image": "/images/product-1.jpg",
+    "description": "Кофемашина для приготовления эспрессо и капучино дома."
+  },
+  {
+    "id": 2,
+    "title": "Электрический чайник SmartHeat",
+    "category": "kitchen",
+    "price": 4990,
+    "rating": 4.5,
+    "isAvailable": true,
+    "image": "/images/product-2.jpg",
+    "description": "Чайник с быстрым нагревом и автоматическим отключением."
+  },
+  {
+    "id": 3,
+    "title": "Робот-пылесос CleanBot",
+    "category": "home",
+    "price": 24990,
+    "rating": 4.8,
+    "isAvailable": false,
+    "image": "/images/product-3.jpg",
+    "description": "Робот-пылесос для ежедневной уборки квартиры."
+  },
+  {
+    "id": 4,
+    "title": "Наушники SoundWave Air",
+    "category": "electronics",
+    "price": 7990,
+    "rating": 4.4,
+    "isAvailable": true,
+    "image": "/images/product-4.jpg",
+    "description": "Беспроводные наушники с активным шумоподавлением."
+  },
+  {
+    "id": 5,
+    "title": "Лампа настольная LightBook",
+    "category": "home",
+    "price": 2490,
+    "rating": 4.2,
+    "isAvailable": true,
+    "image": "/images/product-5.jpg",
+    "description": "Настольная LED-лампа с регулировкой яркости."
+  },
+  {
+    "id": 6,
+    "title": "Клавиатура KeyMaster Pro",
+    "category": "electronics",
+    "price": 5990,
+    "rating": 4.8,
+    "isAvailable": false,
+    "image": "/images/product-6.jpg",
+    "description": "Механическая клавиатура для работы и игр."
+  },
+  {
+    "id": 7,
+    "title": "Микроволновая печь HeatWave 20",
+    "category": "kitchen",
+    "price": 8990,
+    "rating": 4.3,
+    "isAvailable": true,
+    "image": "/images/product-7.jpg",
+    "description": "Микроволновка с грилем и автоматическими программами."
+  },
+  {
+    "id": 8,
+    "title": "Книга \"JavaScript для начинающих\"",
+    "category": "books",
+    "price": 1490,
+    "rating": 4.9,
+    "isAvailable": true,
+    "image": "/images/product-8.jpg",
+    "description": "Учебное пособие по основам JavaScript."
+  }
+]

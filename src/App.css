@@ -232,3 +232,36 @@
 .product-card__title a:hover {
   text-decoration: underline;
 }
+
+/* ===================================
+   API-слой: состояния загрузки и ошибок (ПЗ №23)
+   =================================== */
+.catalog-page__status,
+.product-page__status {
+  padding: 12px 16px;
+  border-left: 4px solid #0057b8;
+  background-color: #eef5ff;
+}
+
+.catalog-page__error,
+.product-page__error {
+  padding: 12px 16px;
+  border-left: 4px solid #b00020;
+  background-color: #fdecef;
+}
+
+.catalog-page__error p,
+.product-page__error {
+  margin: 0 0 8px;
+}
+
+.product-page__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.product-page__description {
+  max-width: 720px;
+  color: #444444;
+}

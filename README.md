@@ -56,3 +56,48 @@ src/
 ├── index.css
 └── main.jsx
 
+
+## Практическое занятие №21: useEffect, controlled-форма и localStorage
+
+На этом занятии добавлена форма заявки как controlled-компонент, базовая валидация и сохранение состояния в `localStorage`.
+
+### Что добавлено
+
+- `src/utils/validateOrderForm.js` — валидация формы (имя, e-mail, телефон, комментарий);
+- `src/components/FormField.jsx` — переиспользуемый компонент поля формы (label + input/textarea + `aria-invalid` + `aria-describedby` + сообщение об ошибке);
+- `src/pages/OrderPage.jsx` — controlled-форма заявки:
+  - `formData` — объект состояния формы;
+  - универсальный обработчик `handleFieldChange` через `event.target.name` и `[name]: value`;
+  - `errors` вычисляются из `formData` как производное значение (`validateOrderForm`);
+  - `isSubmitted` — показывать ошибки только после первой попытки отправки;
+  - `successMessage` — сообщение «Заявка подготовлена к отправке (имитация).»;
+  - `preventDefault()` при submit;
+  - `useEffect` — сохранение черновика в `localStorage` при каждом изменении формы;
+  - `useState(loadDraft)` — восстановление черновика из `localStorage` при инициализации;
+  - после успешной отправки — `localStorage.removeItem` и очистка формы;
+- `src/pages/CatalogPage.jsx` — `addedCount` сохраняется в `localStorage` (`kr5-added-count`) через `useEffect`;
+- `src/App.jsx` — подключён `OrderPage` под каталогом;
+- стили формы добавлены в `App.css`.
+
+### useEffect: где используется и зачем
+
+- `useEffect(..., [formData])` — синхронизация черновика формы с `localStorage` (`kr5-order-draft`);
+- `useEffect(..., [addedCount])` — синхронизация счётчика добавленных товаров с `localStorage` (`kr5-added-count`).
+
+`useEffect` **не используется** для вычисления `visibleProducts` и `errors` — это производные значения, они вычисляются прямо в рендере.
+
+### localStorage
+
+- `kr5-order-draft` — черновик формы заявки;
+- `kr5-added-count` — счётчик добавленных товаров.
+
+Чувствительные данные (пароли, токены) в `localStorage` не сохраняются.
+
+### Как проверить ПЗ №21
+
+1. Открыть `http://localhost:5173/`.
+2. Каталог: нажать «Добавить» несколько раз → обновить страницу → счётчик сохранился.
+3. Форма: отправить пустую → ошибки на странице, без перезагрузки.
+4. Заполнить корректно → «Заявка подготовлена к отправке (имитация).».
+5. Ввести частично, не отправлять → обновить страницу → данные восстановились из `localStorage`.
+6. DevTools → Application → Local Storage — ключи `kr5-order-draft`, `kr5-added-count`.

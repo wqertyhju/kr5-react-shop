@@ -94,3 +94,69 @@
 .product-card__button:hover {
   background-color: #003f86;
 }
+
+/* ===================================
+   Форма заявки (ПЗ №21)
+   =================================== */
+.order-page {
+  margin-top: 48px;
+}
+
+.order-page__hint {
+  color: #666;
+}
+
+.order-form {
+  display: grid;
+  gap: 16px;
+  max-width: 560px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-field label {
+  font-weight: bold;
+}
+
+.form-field input,
+.form-field textarea {
+  padding: 8px 10px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.form-field input[aria-invalid="true"],
+.form-field textarea[aria-invalid="true"] {
+  border-color: #b00020;
+}
+
+.form-field__error {
+  margin: 0;
+  color: #b00020;
+  font-size: 14px;
+}
+
+.order-form__submit {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #0057b8;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.order-form__submit:hover {
+  background-color: #003f86;
+}
+
+.order-form__success {
+  padding: 12px 16px;
+  border-left: 4px solid #168a2f;
+  background-color: #eefaf0;
+}

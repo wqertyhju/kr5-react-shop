@@ -2,7 +2,7 @@
   return price.toLocaleString('ru-RU') + ' руб.';
 }
 
-function ProductCard({ product }) {
+function ProductCard({ product, onAdd }) {
   return (
     <article className="product-card">
       <h3 className="product-card__title">{product.title}</h3>
@@ -11,6 +11,13 @@ function ProductCard({ product }) {
       <p className="product-card__availability">
         {product.isAvailable ? 'В наличии' : 'Нет в наличии'}
       </p>
+      <button
+        type="button"
+        className="product-card__button"
+        onClick={() => onAdd(product)}
+      >
+        Добавить
+      </button>
     </article>
   );
 }

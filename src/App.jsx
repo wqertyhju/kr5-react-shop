@@ -1,6 +1,5 @@
 ﻿import Header from './components/Header.jsx';
-import ProductList from './components/ProductList.jsx';
-import { products } from './data/products.js';
+import CatalogPage from './pages/CatalogPage.jsx';
 import './App.css';
 
 function App() {
@@ -8,8 +7,7 @@ function App() {
     <>
       <Header />
       <main className="container">
-        <h2>Каталог товаров</h2>
-        <ProductList products={products} />
+        <CatalogPage />
       </main>
     </>
   );
